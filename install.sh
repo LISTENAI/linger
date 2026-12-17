@@ -2,22 +2,6 @@
 
 set -e
 
-TARGET_CONDA_ENV=${LINGER_CONDA_ENV:-linger_thinker_3.x}
-
-if [ -n "$TARGET_CONDA_ENV" ] && [ "${CONDA_DEFAULT_ENV:-}" != "$TARGET_CONDA_ENV" ]; then
-    if command -v conda >/dev/null 2>&1; then
-        CONDA_BASE=$(conda info --base 2>/dev/null || true)
-        if [ -n "$CONDA_BASE" ] && [ -f "$CONDA_BASE/etc/profile.d/conda.sh" ]; then
-            . "$CONDA_BASE/etc/profile.d/conda.sh"
-            conda activate "$TARGET_CONDA_ENV"
-        else
-            echo "WARN: cannot locate conda.sh; continue with current Python."
-        fi
-    else
-        echo "WARN: conda is not available; continue with current Python."
-    fi
-fi
-
 PYTHON_BIN=${PYTHON:-python3}
 MAX_JOBS=${MAX_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
 

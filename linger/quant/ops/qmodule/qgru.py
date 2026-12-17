@@ -288,6 +288,8 @@ class QGRUOnnxFunction(torch.autograd.Function):
         return gru, hidden
 
 class QGRUCell(nn.Module):
+    _bias_scale = staticmethod(QModuleMixin._bias_scale)
+
     def _forward_venus_exact(self, input_x, hidden, weight_ih, weight_hh, bias_ih, bias_hh,
                              input_quantizer, hidden_quantizer, weightih_quantizer, weighthh_quantizer):
         active_q_in = 11
